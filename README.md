@@ -1,199 +1,4 @@
-# Otterly Lucky Lite 🦦
-
-A little otter lives in a Tamagotchi egg on your phone and tells you how
-today looks — scored from your own birth chart, not from a random number
-generator.
-
-Otterly Lucky reads three traditional systems together: **Western zodiac,
-BaZi （八字， the Chinese four-pillars chart), and Zi Wei Dou Shu （紫微斗数）**,
-plus the Chinese almanac for the day itself. Same person, same day, same
-result — every score is computed deterministically from real solar-term
-moments and real planetary longitudes, right in your browser. No account,
-no server, no uploads. Your birth data never leaves your device.
-
-![Otterly Lucky Lite — today page](docs/demo.png)
-
-<p>
-  <img src="docs/deep.png" alt="Deep reading — blurred preview, full version on Capafy" width="240">
-  <img src="docs/draw.png" alt="Lenormand card draw with combination-reading preview" width="240">
-  <img src="docs/records.png" alt="Records — profile management and free iPhone widget" width="240">
-</p>
-
-## What you get every morning
-
-- **One total score for today**, with the zodiac and BaZi scores behind it
-  (total = zodiac 45% + BaZi 55%). Tap the small ⓘ next to the score and it
-  tells you, in plain words, why today landed where it did.
-- **Love / career / money / health**, each with its own score and one
-  concrete sentence — not "good luck in love today", but what kind of day
-  it is and what to do with it.
-- **A short reading of the day** that ties the signals together: what is
-  helping you, what to go easy on, what the almanac says the day is good
-  for （宜） and what to skip （忌）.
-- **Lucky color, lucky item, wealth direction （财神方位）** — small things,
-  chosen from the day's chart, not from a rotating list.
-- **Morning radio**: a roughly five-minute spoken briefing in your
-  language, read aloud by your device's own voice. It only starts when
-  you press play, and switching tabs doesn't cut it off.
-- **Card draws** when you have an actual question: Lenormand (36 cards)
-  and Tarot (78, upright and reversed), 1/3/5-card spreads. Pick your
-  cards, they flip on their own, each card shows its short meaning — and
-  one button copies the whole spread as a structured text you can paste
-  into your own agent (ChatGPT, Claude, anything) for a deeper reading.
-- **iPhone home-screen widget**, free: the page generates a Scriptable
-  script for your profile; paste it into Scriptable and today's score
-  sits on your home screen, computed offline.
-
-## Quick start
-
-Open `index.html` in any modern browser — that's it. Or serve the folder:
-
-```sh
-npx serve .
-```
-
-First open asks for the basics: a nickname you choose yourself, your
-birth date, and — if you know them — your exact birth time and birthplace.
-Time and place genuinely help (the birth hour sets one of the four
-pillars; the birthplace sets the timezone), but neither is required:
-
-- **Don't know your birth time?** Leave it blank. The chart is cast with
-  three pillars instead of four, and everything still works. Add the time
-  later in profile settings and it re-casts.
-- **Don't know your birthplace?** Leave it blank. Your device timezone is
-  used and nothing looks missing.
-
-Scores are deterministic: refresh, reopen, come back tomorrow — today
-always computes to the same numbers for the same person, and tomorrow's
-are genuinely different because the sky and the calendar moved.
-
-## Free vs. full version
-
-This repo is the free Lite version. It is the same page as the full
-version, with four features shown as blurred previews — you can see the
-real content underneath, just not read it:
-
-| Feature | Lite (this repo) | Otterly Lucky (full) |
-|---|---|---|
-| Tamagotchi page, daily scores, four domains | ✅ | ✅ |
-| Today's reading, lucky color/item, almanac | ✅ | ✅ |
-| Morning radio (manual play, device voice) | ✅ | ✅ |
-| Edit your own profile | ✅ | ✅ |
-| iPhone home-screen widget | ✅ | ✅ |
-| Lenormand / Tarot draws + short meanings | ✅ | ✅ |
-| Copy-to-agent card reading | ✅ | ✅ |
-| **Deep reading** — full-length daily analysis | blurred preview | ✅ |
-| **Full chart** — four pillars, five elements, luck pillars, Zi Wei | blurred preview | ✅ |
-| **Combination card readings** tied to your question | blurred preview | ✅ |
-| **Extra profiles** for family and friends | blurred preview | ✅ |
-
-👉 **Full version on Capafy:** <!-- TODO: replace with listing URL after launch --> coming soon
-
-## How the scores are calculated
-
-No mystique, no dice. Each system contributes signals, and the rules are
-fixed and written down:
-
-- **BaZi.** Your birth moment becomes four stem-branch pairs (year, month,
-  day, hour). The year pillar turns at the exact moment of Lichun （立春）,
-  the month pillar at the twelve solar-term boundaries — computed from
-  the Sun's actual position, to the minute. The day pillar rolls over at
-  23:00. Each day, the flowing year/month/day pillars meet your chart:
-  support, pressure, combinations, clashes. That meeting is most of your
-  BaZi score, which is why two people never get the same "today".
-- **Zodiac.** Your natal Sun sign, against where the Sun, Moon and planets
-  actually are today — conjunctions, trines, squares, oppositions, plus
-  element interactions. Precise longitudes, not a horoscope column.
-- **Almanac （黄历）.** The day itself, same for everyone: what's suitable
-  （宜）, what to avoid （忌）, which of the twelve day-officers is on duty,
-  and where the wealth direction points. The almanac doesn't move your
-  score; it shapes the advice.
-- **Special markers （神煞）.** Traditional chart markers — benefactor,
-  peach blossom, travel horse, literary star and friends — checked both
-  in your natal chart and against today's branch. When one triggers, the
-  day gets a specific flavor: good for reaching out, good for going out,
-  good for closing the door and recharging.
-- **Zi Wei Dou Shu** (full version) adds a third chart: twelve palaces,
-  major stars, and the day's transformations, mapped onto love, money,
-  career and health. It steers the interpretation rather than the total.
-
-The total is zodiac × 45% + BaZi × 55%, kept on a mild scale on purpose:
-most days land in the 60s and 70s, extremes are rare, and a low day reads
-as "go steady" rather than a warning siren. This is entertainment and
-self-reflection, not a verdict on your life.
-
-## Privacy
-
-Everything runs locally. Your nickname, birth date, time and place are
-stored only in your browser's local storage on your own device; the
-widget computes offline. There is no account, no analytics, no server to
-send anything to. Clear your browser data and it's gone — that's the
-whole data policy.
-
-## Languages
-
-中文 / English / 日本語 / 한국어 are built in — interface, readings, card
-meanings and the morning radio script all follow the language you pick,
-and the daily line is written in your language, not forced into Japanese.
-The radio uses your device's system voice; on iPhone, downloading a
-higher-quality voice for your language (Settings → Accessibility → Spoken
-Content → Voices) makes a real difference.
-
-## For developers
-
-The engine is plain ES modules with zero dependencies:
-
-- `src/bazi.mjs` — four/three-pillar charting, ten gods, hidden stems,
-  luck pillars.
-- `src/daily.mjs` — `computeDaily(profile, date)`: deterministic daily
-  scores and signals.
-- `src/signals.mjs` — almanac and special-marker signals.
-- `index.html` — the whole page, engine embedded, opens from `file://`.
-- `assets/scriptable-widget.js` — the iPhone widget template.
-
-```sh
-node test/lite.test.mjs
-```
-
-## FAQ
-
-**Is this just random numbers with cute packaging?**
-No. Refresh as often as you like — today always computes to the same
-score for the same birth data, and the ⓘ next to the score shows the
-zodiac/BaZi split behind it. Change the birth date by one day and the
-whole chart, and the scores, change with it.
-
-**I don't know my exact birth time. Is it still worth it?**
-Yes. Three pillars still give you a real chart and real daily scores; it
-is simply less specific. If you find the time later, add it and the chart
-re-casts — nothing else to redo.
-
-**Why is part of the page blurred?**
-Those four features — deep reading, full chart, combination card
-readings, extra profiles — are the paid full version. The blur is honest:
-the real content is underneath, generated from your chart, so you can see
-exactly what you'd be getting.
-
-**Does the radio start by itself?**
-Never. It plays only when you press play, in every version.
-
-**Android?**
-The page works in any modern browser and can be added to the home screen
-as a shortcut. The widget is iPhone/Scriptable; the page itself is the
-full experience everywhere else.
-
-**Can I use this in my own project?**
-Yes — MIT license. Keep the license and third-party notices, and you're
-good.
-
-## License
-
-MIT — see `LICENSE`. Third-party material and card artwork credits: see
-`THIRD_PARTY_NOTICES.md`. For entertainment and self-reflection only.
-
----
-
-# Otterly Lucky Lite 中文版 🦦
+# Otterly Lucky Lite 🦦 拓麻歌子风每日运势
 
 一只小水獭住在拓麻歌子蛋形小屋里，每天早上告诉你今天过得怎么样——
 分数从你自己的命盘算出来，不是随机数。
@@ -202,6 +7,14 @@ Otterly Lucky 把三套传统体系放在一起看：**西方星座、八字、�
 再加上黄历看今天这天本身。同一个人、同一天，结果永远一致：每个分数
 都由真实的节气时刻和行星位置确定性算出，全部在你的浏览器里完成。
 不用注册，没有服务器，不上传任何东西。出生资料不出你的设备。
+
+![Otterly Lucky Lite 今日页](docs/demo.png)
+
+<p>
+  <img src="docs/deep.png" alt="深读模糊预览，完整版在 Capafy" width="240">
+  <img src="docs/draw.png" alt="雷诺曼抽牌与组合解读预览" width="240">
+  <img src="docs/records.png" alt="记录页：档案管理与免费 iPhone 小组件" width="240">
+</p>
 
 ## 每天早上你能看到什么
 
@@ -296,6 +109,14 @@ npx serve .
 设备系统声音；iPhone 上去「设置 → 辅助功能 → 朗读内容 → 声音」下载
 一个高质量语音，听感差别很明显。
 
+## 开发者
+
+引擎是零依赖的 ES 模块：`src/bazi.mjs`（四柱/三柱排盘）、`src/daily.mjs`（每日分数与信号）、`src/signals.mjs`（黄历与神煞）；`index.html` 是内嵌引擎的完整页面，可直接用 `file://` 打开；`assets/scriptable-widget.js` 是 iPhone 小组件模板。
+
+```sh
+node test/lite.test.mjs
+```
+
 ## 常见问题
 
 **这是不是套了可爱壳的随机数？**
@@ -324,6 +145,20 @@ iPhone/Scriptable 的；页面本身在其他平台是完整体验。
 
 MIT，见 `LICENSE`。第三方素材与牌面图署名见 `THIRD_PARTY_NOTICES.md`。
 仅供娱乐与自我观察。
+
+---
+
+## English
+
+A little otter lives in a Tamagotchi egg and tells you how today looks — scored from your own birth chart, not a random number generator. Otterly Lucky combines Western zodiac, BaZi (八字), and Zi Wei Dou Shu (紫微斗数) with the Chinese almanac, computed deterministically in your browser from real solar-term moments and planetary longitudes. No account, no server; your birth data never leaves your device.
+
+**Free in this repo:** daily total/zodiac/BaZi scores with a plain-language ⓘ explanation, love/career/money/health with one concrete sentence each, today's reading, lucky color/item and wealth direction, almanac do's and don'ts, a ~5-minute morning radio in your language (manual play only, device voice), Lenormand (36) and Tarot (78) draws with short meanings and one-tap copy-to-your-agent, and a free iPhone Scriptable home-screen widget.
+
+**Full version on Capafy** (coming soon): deep reading, full chart, combination card readings tied to your question, and extra profiles — shown here as blurred previews of the real content.
+
+**Quick start:** open `index.html` in any modern browser, or run `npx serve .` Choose your own nickname and birth date; birth time and birthplace help but are optional — unknown time uses a three-pillar chart, unknown place uses your device timezone, with no missing-data warnings.
+
+Total = zodiac × 45% + BaZi × 55%, on a deliberately mild scale. Built-in languages: 中文 / English / 日本語 / 한국어. MIT license; see `LICENSE` and `THIRD_PARTY_NOTICES.md`. For entertainment and self-reflection only.
 
 ---
 
