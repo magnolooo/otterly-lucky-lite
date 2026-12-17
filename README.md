@@ -32,7 +32,7 @@ Otterly Lucky 把三套传统体系放在一起看：**西方星座、八字、�
 - **今日解读**：把信号串起来讲——什么在帮你、什么要收着点、黄历说
   今天宜什么、忌什么。
 - **幸运色、幸运物、财神方位**，从当天命盘里算出来，不是轮播表。
-- **晨间电台**：约五分钟的语音简报，用你设备的系统声音朗读，你的
+- **晨间电台**：约一分钟试听版语音简报（完整版约五分钟），用你设备的系统声音朗读，你的
   语言。手动点播放才出声，切 tab 不中断，绝不自动播放。
 - **抽牌**：有具体问题时抽——雷诺曼 36 张、塔罗 78 张（正逆位），
   1/3/5 张牌阵。选满自动翻牌，牌面带短义；一键复制整副牌的结构化
@@ -159,7 +159,7 @@ MIT，见 `LICENSE`。第三方素材与牌面图署名见 `THIRD_PARTY_NOTICES.
 
 A little otter lives in a Tamagotchi egg and tells you how today looks — scored from your own birth chart, not a random number generator. Otterly Lucky combines Western zodiac, BaZi (八字), and Zi Wei Dou Shu (紫微斗数) with the Chinese almanac, computed deterministically in your browser from real solar-term moments and planetary longitudes. No account, no server; your birth data never leaves your device. **The iPhone home-screen widget is free** — today's score lives on your home screen, tap to open the full page.
 
-**Free in this repo:** daily total/zodiac/BaZi scores with a plain-language ⓘ explanation, love/career/money/health with one concrete sentence each, today's reading, lucky color/item and wealth direction, almanac do's and don'ts, a ~5-minute morning radio in your language (manual play only, device voice), Lenormand (36) and Tarot (78) draws with short meanings and one-tap copy-to-your-agent, and a free iPhone Scriptable home-screen widget.
+**Free in this repo:** daily total/zodiac/BaZi scores with a plain-language ⓘ explanation, love/career/money/health with one concrete sentence each, today's reading, lucky color/item and wealth direction, almanac do's and don'ts, a ~1-minute morning radio preview (full version ~5 minutes) in your language (manual play only, device voice), Lenormand (36) and Tarot (78) draws with short meanings and one-tap copy-to-your-agent, and a free iPhone Scriptable home-screen widget.
 
 **Full version on Capafy** (coming soon): deep reading, full chart, combination card readings tied to your question, and extra profiles — shown here as blurred previews of the real content.
 
