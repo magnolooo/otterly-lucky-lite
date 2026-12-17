@@ -7,6 +7,7 @@ Otterly Lucky 把三套传统体系放在一起看：**西方星座、八字、�
 再加上黄历看今天这天本身。同一个人、同一天，结果永远一致：每个分数
 都由真实的节气时刻和行星位置确定性算出，全部在你的浏览器里完成。
 不用注册，没有服务器，不上传任何东西。出生资料不出你的设备。
+**iPhone 小组件免费开放**：今日分数直接住在主屏幕上，点开就进页面。
 
 ![Otterly Lucky Lite 今日页](docs/demo.png)
 
@@ -150,7 +151,7 @@ MIT，见 `LICENSE`。第三方素材与牌面图署名见 `THIRD_PARTY_NOTICES.
 
 ## English
 
-A little otter lives in a Tamagotchi egg and tells you how today looks — scored from your own birth chart, not a random number generator. Otterly Lucky combines Western zodiac, BaZi (八字), and Zi Wei Dou Shu (紫微斗数) with the Chinese almanac, computed deterministically in your browser from real solar-term moments and planetary longitudes. No account, no server; your birth data never leaves your device.
+A little otter lives in a Tamagotchi egg and tells you how today looks — scored from your own birth chart, not a random number generator. Otterly Lucky combines Western zodiac, BaZi (八字), and Zi Wei Dou Shu (紫微斗数) with the Chinese almanac, computed deterministically in your browser from real solar-term moments and planetary longitudes. No account, no server; your birth data never leaves your device. **The iPhone home-screen widget is free** — today's score lives on your home screen, tap to open the full page.
 
 **Free in this repo:** daily total/zodiac/BaZi scores with a plain-language ⓘ explanation, love/career/money/health with one concrete sentence each, today's reading, lucky color/item and wealth direction, almanac do's and don'ts, a ~5-minute morning radio in your language (manual play only, device voice), Lenormand (36) and Tarot (78) draws with short meanings and one-tap copy-to-your-agent, and a free iPhone Scriptable home-screen widget.
 
