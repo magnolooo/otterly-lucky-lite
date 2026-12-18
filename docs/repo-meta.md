@@ -60,3 +60,5 @@ old radio card, re-shoot from the lite page before publishing and replace.
 - Free iPhone Scriptable widget generation.
 - Deep reading / chart / combination readings / extra profiles: blurred
   preview, full version on Capafy (link TBD).
+
+- Threads 推广（2026-12-17 用户定）：2026-12-18 备帖推广本仓库（Sunlit @sunlitday5，用户口吻+演示图+GitHub/Pages 链接，中文为主），发布前用户审。
