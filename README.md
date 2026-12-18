@@ -6,6 +6,8 @@
 
 不用注册、不用安装，填昵称和出生日期就能看今天。
 
+[在线体验](https://magnolooo.github.io/otterly-lucky-lite/) · [Capafy 完整版](https://capafy.ai/zh/agent/%E6%AF%8F%E6%97%A5%E8%BF%90%E5%8A%BF-otterly-lucky/2994429779/open) · [Threads @sunlitday5](https://www.threads.com/@sunlitday5)（每天挖一个有意思的开源 skill）
+
 <p align="center"><img src="docs/demo.gif" alt="Otterly Lucky 演示：小组件、今日分数、抽牌" width="300"></p>
 
 **iPhone 小组件免费开放**：今日分数直接住在主屏幕上，点开就进页面。
@@ -154,6 +156,11 @@ MIT，见 `LICENSE`。第三方素材与牌面图署名见 `THIRD_PARTY_NOTICES.
 仅供娱乐与自我观察。
 
 ---
+
+## 姊妹项目
+
+- **Otterly Daily（波可日程）**：一张日程表管你和 AI 两条线，你出门它给 AI 排班。免费版即将发布，完整版在 Capafy。
+- 完整版 Otterly Lucky（深读、命盘、抽牌组合解读、多档案）：[Capafy](https://capafy.ai/zh/agent/%E6%AF%8F%E6%97%A5%E8%BF%90%E5%8A%BF-otterly-lucky/2994429779/open)
 
 ## English
 
