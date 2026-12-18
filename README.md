@@ -78,7 +78,7 @@ npx serve .
 | **抽牌组合解读**——结合你的问题讲 | 模糊预览 | ✅ |
 | **新增档案**——家人朋友一起看 | 模糊预览 | ✅ |
 
-👉 **完整版在 Capafy：** <!-- TODO: 上架后替换为商品链接 --> 即将上架
+👉 **完整版在 Capafy：** [每日运势 Otterly Lucky](https://capafy.ai/developer/agent/2994429779)
 
 ## 分数是怎么算的
 
@@ -161,7 +161,7 @@ A little otter lives in a Tamagotchi egg and tells you how today looks — score
 
 **Free in this repo:** daily total/zodiac/BaZi scores with a plain-language ⓘ explanation, love/career/money/health with one concrete sentence each, today's reading, lucky color/item and wealth direction, almanac do's and don'ts, a ~1-minute morning radio preview (full version ~5 minutes) in your language (manual play only, device voice), Lenormand (36) and Tarot (78) draws with short meanings and one-tap copy-to-your-agent, and a free iPhone Scriptable home-screen widget.
 
-**Full version on Capafy** (coming soon): deep reading, full chart, combination card readings tied to your question, and extra profiles — shown here as blurred previews of the real content.
+**[Full version on Capafy](https://capafy.ai/developer/agent/2994429779)**: deep reading, full chart, combination card readings tied to your question, and extra profiles — shown here as blurred previews of the real content.
 
 **Quick start:** open `index.html` in any modern browser, or run `npx serve .` Choose your own nickname and birth date; birth time and birthplace help but are optional — unknown time uses a three-pillar chart, unknown place uses your device timezone, with no missing-data warnings.
 
