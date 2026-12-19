@@ -10,6 +10,12 @@
 
 [在线体验](https://magnolooo.github.io/otterly-lucky-lite/) · [Capafy 完整版](https://capafy.ai/zh/agent/%E6%AF%8F%E6%97%A5%E8%BF%90%E5%8A%BF-otterly-lucky/2994429779/open) · [Threads @sunlitday5](https://www.threads.com/@sunlitday5)（每天挖一个有意思的开源 skill）
 
+**安装 Skill**（Claude Code、Codex 等 Agent 客户端）：
+
+```sh
+npx skills add magnolooo/otterly-lucky-lite
+```
+
 <p align="center"><img src="docs/screenshot-zh.png" alt="Otterly Lucky 中文界面：今日分数、晨间电台与今日解读" width="300"></p>
 
 演示页顶部可切换中文 / English / 日本語 / 한국어，界面文案、解读与预览截图都会跟着语言一起换。四语截图：[English](docs/screenshot-en.png) · [中文](docs/screenshot-zh.png) · [日本語](docs/screenshot-ja.png) · [한국어](docs/screenshot-ko.png)

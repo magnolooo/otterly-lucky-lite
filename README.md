@@ -10,6 +10,12 @@ No sign-up, no install. Just a nickname and your birth date, and you can see tod
 
 [Live demo](https://magnolooo.github.io/otterly-lucky-lite/) · [Full version on Capafy](https://capafy.ai/zh/agent/%E6%AF%8F%E6%97%A5%E8%BF%90%E5%8A%BF-otterly-lucky/2994429779/open) · [Threads @sunlitday5](https://www.threads.com/@sunlitday5) (one interesting open-source skill, dug up daily)
 
+**Install the skill** for Claude Code, Codex, and other agent clients:
+
+```sh
+npx skills add magnolooo/otterly-lucky-lite
+```
+
 <p align="center"><img src="docs/screenshot-en.png" alt="Otterly Lucky in English: daily score, morning radio and today's reading" width="300"></p>
 
 The demo opens in English; switch between 中文 / English / 日本語 / 한국어 at the top and the interface, readings and preview screenshots follow your language. Screenshots in all four languages: [English](docs/screenshot-en.png) · [中文](docs/screenshot-zh.png) · [日本語](docs/screenshot-ja.png) · [한국어](docs/screenshot-ko.png)

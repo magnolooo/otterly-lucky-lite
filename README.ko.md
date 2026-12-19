@@ -10,6 +10,12 @@
 
 [온라인 체험](https://magnolooo.github.io/otterly-lucky-lite/) · [Capafy 완전판](https://capafy.ai/zh/agent/%E6%AF%8F%E6%97%A5%E8%BF%90%E5%8A%BF-otterly-lucky/2994429779/open) · [Threads @sunlitday5](https://www.threads.com/@sunlitday5) (매일 재미있는 오픈소스 skill 하나씩 파헤칩니다)
 
+**Skill 설치** (Claude Code, Codex 등 에이전트 클라이언트용):
+
+```sh
+npx skills add magnolooo/otterly-lucky-lite
+```
+
 <p align="center"><img src="docs/screenshot-ko.png" alt="Otterly Lucky 한국어 화면: 오늘의 점수, 아침 라디오, 오늘의 해석" width="300"></p>
 
 데모 상단에서 中文 / English / 日本語 / 한국어를 바꿀 수 있고, 화면 문구와 해석, 미리보기 스크린샷까지 선택한 언어를 따라갑니다. 네 언어 스크린샷: [English](docs/screenshot-en.png) · [中文](docs/screenshot-zh.png) · [日本語](docs/screenshot-ja.png) · [한국어](docs/screenshot-ko.png)
