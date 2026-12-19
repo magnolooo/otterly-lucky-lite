@@ -207,3 +207,5 @@ iPhoneウィジェットは無料で使えます。出生時刻が分からな�
 점수, 네 가지 운세, 행운의 색/물건, 황력, 아침 라디오(수동 재생만),
 레노먼드/타로, Agent용 복사, iPhone 위젯은 무료입니다. 태어난
 시간을 몰라도 삼주로 그대로 쓸 수 있습니다.
+
+🦦 Sister project: [Otterly Health Lite](https://github.com/magnolooo/otterly-health-lite) — an otter body diary: HRV state, sleep score, mood calendar, period countdown.
