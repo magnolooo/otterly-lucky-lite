@@ -65,7 +65,7 @@
   语音用买家设备系统声音（speechSynthesis）朗读，不用任何第三方语音服务。
   记录与多档案数据存浏览器 localStorage，不上传。朝 radio 只由用户手动点播放触发，打开页面/切 tab 绝不自动播放、不恢复上次播放状态。
 -->
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3502,18 +3502,42 @@ function boot(initialTab) {
       domainLines: zh ? { love: "关心说具体一点，对方更容易接住。",
         work: "先做最重要的一件，推进一格就好。", money: "整理账目，钱花在明处。",
         health: "起身走动，肩颈放松一下。" }
-        : { love: name, work: theme, money: r.lucky.item, health: r.lucky.color },
-      todaySummary: zh ? todaySummaryZh : (name + " · " + theme + " · " + s.combined),
-      summary: zh ? summaryZh : (name + " · " + theme),
-      signals: [theme, flowGod, (alm.jianChu ? alm.jianChu + "日 · " + (alm.jianChuTheme || "") : ""),
-        moon].concat((r.shensha || []).map(function (x) { return x.zh; })).filter(Boolean),
+        : (lang.indexOf("ja") === 0 ? { love: "気持ちは具体的に伝えると届きやすい日。",
+            work: "一番大事な一件を、まず一歩進めよう。", money: "お金の流れを整えて、見える形に。",
+            health: "立ち上がって、肩と首をゆるめよう。" }
+          : lang.indexOf("ko") === 0 ? { love: "마음은 구체적으로 전할수록 잘 닿는 날.",
+            work: "가장 중요한 한 가지를 먼저 한 칸 밀어보세요.", money: "돈의 흐름을 정리해 눈에 보이게.",
+            health: "일어나서 어깨와 목을 풀어주세요." }
+          : { love: "Say it specifically — it lands better today.",
+            work: "Move the most important thing one step forward.", money: "Tidy the money trail; keep spending visible.",
+            health: "Get up, walk a little, loosen your shoulders." }),
+      todaySummary: zh ? todaySummaryZh
+        : (lang.indexOf("ja") === 0 ? "今日のテーマは学びと吸収。無理に走らず、大事な一件を最後まで終える日。午前は頭を使うこと、午後は連絡と仕上げに回すと流れが整います。"
+          : lang.indexOf("ko") === 0 ? "오늘의 테마는 배우고 흡수하기. 무리해서 달리지 말고, 중요한 한 가지를 끝까지 마무리하는 날. 오전엔 머리 쓰는 일, 오후엔 연락과 마무리가 잘 맞아요."
+          : "Today's theme is learning and absorbing. No sprinting — finish one important thing properly. Brain work in the morning, messages and wrap-ups in the afternoon."),
+      summary: zh ? summaryZh
+        : (lang.indexOf("ja") === 0 ? "今日は学びと吸収の日。急がず、一件をきちんと終えることが一番の近道です。"
+          : lang.indexOf("ko") === 0 ? "오늘은 배우고 흡수하는 날. 서두르지 말고 한 가지를 제대로 끝내는 게 가장 빠른 길이에요."
+          : "A day for learning and absorbing. Finishing one thing well beats starting five."),
+      signals: zh ? [theme, flowGod, (alm.jianChu ? alm.jianChu + "日 · " + (alm.jianChuTheme || "") : ""),
+        moon].concat((r.shensha || []).map(function (x) { return x.zh; })).filter(Boolean)
+        : [lang.indexOf("ja")===0 ? "学びと吸収" : lang.indexOf("ko")===0 ? "배우고 흡수하기" : "Learn & absorb"],
       yi: zh ? yiList : "", ji: zh ? jiList : "",
       classicQuote: zh ? { quote: classicPick[0], source: classicPick[1], plain: classicPick[2] } : null,
       ziwei: { available: false },
       tarotImageBase: d.tarotImageBase || "tarot/",
-      otterMessage: zh ? (name + "，今天的定调是" + theme + "。先吃好早饭，再一件一件来。") : name,
-      oneLiner: { themeZh: theme, text: zh ? ("今天，先把" + theme + "放在第一位。") : theme },
-      lucky: r.lucky,
+      otterMessage: zh ? (name + "，今天的定调是" + theme + "。先吃好早饭，再一件一件来。")
+        : (lang.indexOf("ja") === 0 ? name + "、今日は学びの日。まず朝ごはんを食べて、一つずつね。"
+          : lang.indexOf("ko") === 0 ? name + ", 오늘은 배우는 날. 아침 먼저 먹고, 하나씩 해요."
+          : name + ", today is for learning. Eat breakfast first, then one thing at a time."),
+      oneLiner: { themeZh: zh ? theme : (lang.indexOf("ja")===0 ? "学びと吸収" : lang.indexOf("ko")===0 ? "배우고 흡수하기" : "Learn & absorb"), text: zh ? ("今天，先把" + theme + "放在第一位。")
+        : (lang.indexOf("ja") === 0 ? "新しいことを、ひとつだけ覚えよう。"
+          : lang.indexOf("ko") === 0 ? "새로운 것, 오늘은 하나만 기억해요."
+          : "Learn just one new thing today.") },
+      lucky: zh ? r.lucky : Object.assign({}, r.lucky, {
+        color: ({"香槟金":["champagne gold","シャンパンゴールド","샴페인 골드"],"雾银灰":["mist silver","ミストシルバー","미스트 실버"],"燕麦米":["oat beige","オートベージュ","오트 베이지"],"奶油白":["cream white","クリームホワイト","크림 화이트"],"樱花粉":["sakura pink","桜ピンク","벚꽃 핑크"],"薄荷绿":["mint green","ミントグリーン","민트 그린"],"天空蓝":["sky blue","スカイブルー","하늘색"],"柠檬黄":["lemon yellow","レモンイエロー","레몬 옐로"],"葡萄紫":["grape purple","グレープパープル","포도 보라"],"珊瑚橙":["coral orange","コーラルオレンジ","코랄 오렌지"]}[r.lucky.color]||[r.lucky.color,r.lucky.color,r.lucky.color])[lang.indexOf("ja")===0?1:lang.indexOf("ko")===0?2:0],
+        item: ({"圆珠笔":["ballpoint pen","ボールペン","볼펜"],"书签":["bookmark","しおり","책갈피"],"计步手环":["fitness band","活動量計バンド","피트니스 밴드"],"钥匙扣":["keychain","キーホルダー","키링"],"帆布包":["canvas tote","キャンバストート","캔버스 토트"],"水杯":["water bottle","水筒","물병"],"耳机":["earbuds","イヤホン","이어폰"],"笔记本":["notebook","ノート","노트"],"雨伞":["umbrella","傘","우산"],"围巾":["scarf","マフラー","목도리"]}[r.lucky.item]||[r.lucky.item,r.lucky.item,r.lucky.item])[lang.indexOf("ja")===0?1:lang.indexOf("ko")===0?2:0]
+      }),
       deepReading: deepZh.map(function (x) { return { title: x[0], body: x[1] }; }),
       chart: { pillars: chartRaw.pillars, elements: chartRaw.elements,
         dayun: (chartRaw.dayun && chartRaw.dayun.steps ? chartRaw.dayun.steps : []).map(function (x) {
@@ -4920,48 +4944,117 @@ var LITE_WIDGET_TEMPLATE = "// \u6bcf\u65e5\u8fd0\u52bf \u00b7 iOS \u4e3b\u5c4f\
 <script id="lite-setup-js">
 (function(){
   var KEY="otterly-lucky-profiles-v1";
+  var STR={
+    en:{desc:"Tell the little otter who you are — your fortune is computed locally from your birth date and stays on this device. Birth time sets the hour pillar, place sets the timezone; leave either blank if unknown and fill it in later under Records.",
+      name:"Nickname (pick your own)",namePh:"e.g. Mina",date:"Birth date",time:"Birth time (blank if unknown)",
+      place:"Birth place (blank if unknown)",placePh:"e.g. Chengdu",sex:"Sex",sexNone:"Prefer not to say",sexF:"Female",sexM:"Male",
+      lang:"Language",go:"See today's fortune",errDate:"Add your birth date first — time can stay blank.",
+      errBad:"That birth date looks off — check it and try again.",friend:"Friend",preview:"Preview"},
+    zh:{desc:"先告诉小水獭你是谁，运势按你的生日本地算，只存在这台设备里。出生时间决定时柱、地点决定时区，填得越全越准；不知道具体时间或地点可以留空，照常看，之后在记录页「档案管理」补上就能重新排盘。",
+      name:"昵称（自己选一个）",namePh:"例如：阿棠",date:"出生日期",time:"出生时间（不知道留空）",
+      place:"出生地点（不知道留空）",placePh:"例如：成都",sex:"性别",sexNone:"不填",sexF:"女",sexM:"男",
+      lang:"语言",go:"查看今日运势",errDate:"先填一下出生日期，就能看啦。时间不知道可以不填。",
+      errBad:"这个出生日期好像不对，检查一下年月日再试。",friend:"朋友",preview:"预览"},
+    ja:{desc:"まずカワウソにあなたのことを教えてください。運勢は生年月日からこの端末の中だけで計算されます。出生時刻で時柱、出生地でタイムゾーンが決まります。分からなければ空欄のままで大丈夫。あとから記録ページで補えます。",
+      name:"ニックネーム（自由に）",namePh:"例：ミナ",date:"生年月日",time:"出生時刻（不明なら空欄）",
+      place:"出生地（不明なら空欄）",placePh:"例：成都",sex:"性別",sexNone:"未入力",sexF:"女性",sexM:"男性",
+      lang:"言語",go:"今日の運勢を見る",errDate:"まず生年月日を入れてください。時刻は空欄で大丈夫。",
+      errBad:"生年月日が合っていないようです。確認してもう一度どうぞ。",friend:"友だち",preview:"プレビュー"},
+    ko:{desc:"먼저 작은 수달에게 당신이 누구인지 알려주세요. 운세는 생년월일로 이 기기 안에서만 계산돼요. 출생 시간은 시주를, 출생지는 시간대를 정해요. 모르면 비워 두어도 되고, 나중에 기록 페이지에서 채울 수 있어요.",
+      name:"닉네임 (직접 정해요)",namePh:"예: 미나",date:"생년월일",time:"출생 시간 (모르면 비워 두세요)",
+      place:"출생지 (모르면 비워 두세요)",placePh:"예: 청두",sex:"성별",sexNone:"입력 안 함",sexF:"여성",sexM:"남성",
+      lang:"언어",go:"오늘의 운세 보기",errDate:"생년월일을 먼저 입력해 주세요. 시간은 비워도 돼요.",
+      errBad:"생년월일이 맞지 않는 것 같아요. 확인하고 다시 시도해 주세요.",friend:"친구",preview:"미리보기"}
+  };
+  var CODES={en:"en",zh:"zh-CN",ja:"ja",ko:"ko"};
+  var NAMES={en:"Mina",zh:"小满",ja:"ミナ",ko:"미나"};
+  var qs=new URLSearchParams(location.search);
+  var cur=["en","zh","ja","ko"].indexOf(qs.get("lang"))>=0?qs.get("lang"):"en";
   function todayISO(){var n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}
   function stored(){try{var r=JSON.parse(window.localStorage.getItem(KEY)||"null");if(r&&r.list&&r.list.some(function(x){return x.primary&&x.edited&&x.birthDate;}))return r;}catch(e){}return null;}
+  function seedDemo(code){
+    var state={list:[{id:"primary",primary:true,edited:true,name:NAMES[code],birthDate:"1995-04-18",birthTime:"09:30",birthPlace:"",sex:"female",language:CODES[code],tzOffsetHours:8}],activeId:"primary"};
+    window.__otterlyProfiles=state;
+    try{if(typeof FORTUNE_DATA!=="undefined"){FORTUNE_DATA.date=todayISO();FORTUNE_DATA.profile.language=CODES[code];}}catch(e){}
+    boot("today");
+  }
+  /* 语言切换条：任何页面都可切，文案与预览图同步 */
+  var bar=document.createElement("div");bar.id="lite-langbar";
+  bar.style.cssText="position:sticky;top:6px;z-index:990;display:flex;gap:4px;width:fit-content;margin:6px 10px 0 auto;background:rgba(255,250,252,.92);border:2px solid #e3aecb;border-radius:999px;padding:4px";
+  ["en","zh","ja","ko"].forEach(function(code){
+    var b=document.createElement("button");b.type="button";b.dataset.lang=code;
+    b.textContent={en:"EN",zh:"中文",ja:"日本語",ko:"한국어"}[code];
+    b.style.cssText="border:0;border-radius:999px;padding:5px 10px;font-weight:900;font-size:13px;cursor:pointer;background:transparent;color:#7a2447";
+    b.addEventListener("click",function(){setLang(code,true);});
+    bar.appendChild(b);
+  });
+  document.body.insertBefore(bar,document.getElementById("app"));
+  function paintBar(){bar.querySelectorAll("button").forEach(function(b){
+    b.style.background=b.dataset.lang===cur?"#ffb2cd":"transparent";});}
+  var wrap=null;
+  function setLang(code,rerender){
+    cur=code;paintBar();document.documentElement.lang=CODES[code];
+    if(wrap){renderCard();return;}
+    if(rerender){
+      var ex=stored();
+      if(ex){var p=ex.list.filter(function(x){return x.primary;})[0];p.language=CODES[code];
+        window.__otterlyProfiles=ex;
+        try{window.localStorage.setItem(KEY,JSON.stringify(ex));}catch(e){}
+        try{if(typeof FORTUNE_DATA!=="undefined"){FORTUNE_DATA.date=todayISO();FORTUNE_DATA.profile.language=CODES[code];}}catch(e){}
+        boot("today");
+      }else{seedDemo(code);}
+    }
+  }
+  if(qs.get("demo")==="1"){paintBar();seedDemo(cur);return;}
   var existing=stored();
-  if(existing){ /* 回访用户：按今天重算，语言跟随档案 */
+  if(existing){
     try{var p=existing.list.filter(function(x){return x.primary;})[0];
+      var pc=(p.language||"en").slice(0,2);if(STR[pc])cur=pc;paintBar();
       if(typeof FORTUNE_DATA!=="undefined"){FORTUNE_DATA.date=todayISO();if(p.language)FORTUNE_DATA.profile.language=p.language;}
-      window.__otterlyProfiles=existing; boot("today");}catch(e){}
+      window.__otterlyProfiles=existing;boot("today");}catch(e){}
     return;
   }
-  var wrap=document.createElement("div");wrap.id="lite-setup";
-  wrap.innerHTML='<div class="lite-setup-card"><h2>Otterly Lucky</h2>'+
-    '<p>先告诉小水獭你是谁，运势按你的生日本地算，只存在这台设备里。出生时间决定时柱、地点决定时区，填得越全越准；不知道具体时间或地点可以留空，照常看，之后在记录页「档案管理」补上就能重新排盘。</p>'+
-    '<label>昵称（自己选一个）</label><input id="ls-name" type="text" placeholder="例如：阿棠" autocomplete="off">'+
-    '<label>出生日期</label><input id="ls-date" type="date">'+
-    '<label>出生时间（不知道留空）</label><input id="ls-time" type="time">'+
-    '<label>出生地点（不知道留空）</label><input id="ls-place" type="text" placeholder="例如：成都" autocomplete="off">'+
-    '<label>性别</label><select id="ls-sex"><option value="">不填</option><option value="female">女</option><option value="male">男</option></select>'+
-    '<label>语言</label><select id="ls-lang"><option value="zh-CN">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>'+
-    '<div class="lite-setup-err" id="ls-err" aria-live="polite"></div>'+
-    '<button class="lite-setup-btn" id="ls-go" type="button">查看今日运势</button></div>';
+  wrap=document.createElement("div");wrap.id="lite-setup";
   document.body.appendChild(wrap);
-  var err=wrap.querySelector("#ls-err");
-  wrap.querySelector("#ls-go").addEventListener("click",function(){
-    var name=wrap.querySelector("#ls-name").value.trim();
-    var date=wrap.querySelector("#ls-date").value;
-    var time=wrap.querySelector("#ls-time").value||"";
-    var place=wrap.querySelector("#ls-place").value.trim();
-    var sex=wrap.querySelector("#ls-sex").value||"";
-    var lang=wrap.querySelector("#ls-lang").value||"zh-CN";
-    if(!date){err.textContent="先填一下出生日期，就能看啦。时间不知道可以不填。";wrap.querySelector("#ls-date").focus();return;}
-    var y=+date.slice(0,4);
-    if(!(y>=1900&&y<=2100)||date>todayISO()){err.textContent="这个出生日期好像不对，检查一下年月日再试。";return;}
-    var tz=-new Date().getTimezoneOffset()/60; /* 地点未知/未地理编码时用设备时区默认处理 */
-    try{ if(typeof FortuneCore!=="undefined") FortuneCore.computeDaily({birthDate:date,birthTime:time||undefined,sex:sex||undefined,timezone:tz},todayISO()); }
-    catch(e){err.textContent="这个出生日期好像不对，检查一下年月日再试。";return;}
-    var state={list:[{id:"primary",primary:true,edited:true,name:name||"朋友",birthDate:date,birthTime:time,birthPlace:place,sex:sex,language:lang,tzOffsetHours:tz}],activeId:"primary"};
-    window.__otterlyProfiles=state;
-    try{window.localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-    try{if(typeof FORTUNE_DATA!=="undefined"){FORTUNE_DATA.date=todayISO();FORTUNE_DATA.profile.language=lang;}}catch(e){}
-    wrap.remove();
-    boot("today"); /* edited 主档案走本地重算：无时间三柱、无地点默认时区，均不挂缺失标签 */
-  });
+  function renderCard(){
+    var t=STR[cur];
+    wrap.innerHTML='<div class="lite-setup-card"><h2>Otterly Lucky</h2><p>'+t.desc+'</p>'+
+      '<img id="ls-preview" alt="'+t.preview+'" src="docs/screenshot-'+cur+'.png" '+
+      'style="width:100%;border-radius:18px;border:2px solid #e3aecb;margin-bottom:6px" '+
+      'onerror="this.style.display=\'none\'">'+
+      '<label>'+t.name+'</label><input id="ls-name" type="text" placeholder="'+t.namePh+'" autocomplete="off">'+
+      '<label>'+t.date+'</label><input id="ls-date" type="date">'+
+      '<label>'+t.time+'</label><input id="ls-time" type="time">'+
+      '<label>'+t.place+'</label><input id="ls-place" type="text" placeholder="'+t.placePh+'" autocomplete="off">'+
+      '<label>'+t.sex+'</label><select id="ls-sex"><option value="">'+t.sexNone+'</option><option value="female">'+t.sexF+'</option><option value="male">'+t.sexM+'</option></select>'+
+      '<label>'+t.lang+'</label><select id="ls-lang">'+
+      '<option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select>'+
+      '<div class="lite-setup-err" id="ls-err" aria-live="polite"></div>'+
+      '<button class="lite-setup-btn" id="ls-go" type="button">'+t.go+'</button></div>';
+    wrap.querySelector("#ls-lang").value=cur;
+    wrap.querySelector("#ls-lang").addEventListener("change",function(e){setLang(e.target.value,false);});
+    var err=wrap.querySelector("#ls-err");
+    wrap.querySelector("#ls-go").addEventListener("click",function(){
+      var name=wrap.querySelector("#ls-name").value.trim();
+      var date=wrap.querySelector("#ls-date").value;
+      var time=wrap.querySelector("#ls-time").value||"";
+      var place=wrap.querySelector("#ls-place").value.trim();
+      var sex=wrap.querySelector("#ls-sex").value||"";
+      if(!date){err.textContent=t.errDate;wrap.querySelector("#ls-date").focus();return;}
+      var y=+date.slice(0,4);
+      if(!(y>=1900&&y<=2100)||date>todayISO()){err.textContent=t.errBad;return;}
+      var tz=-new Date().getTimezoneOffset()/60;
+      try{if(typeof FortuneCore!=="undefined")FortuneCore.computeDaily({birthDate:date,birthTime:time||undefined,sex:sex||undefined,timezone:tz},todayISO());}
+      catch(e){err.textContent=t.errBad;return;}
+      var state={list:[{id:"primary",primary:true,edited:true,name:name||t.friend,birthDate:date,birthTime:time,birthPlace:place,sex:sex,language:CODES[cur],tzOffsetHours:tz}],activeId:"primary"};
+      window.__otterlyProfiles=state;
+      try{window.localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      try{if(typeof FORTUNE_DATA!=="undefined"){FORTUNE_DATA.date=todayISO();FORTUNE_DATA.profile.language=CODES[cur];}}catch(e){}
+      wrap.remove();wrap=null;
+      boot("today");
+    });
+  }
+  paintBar();renderCard();
 })();
 </script>
 </body>

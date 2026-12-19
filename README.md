@@ -8,7 +8,9 @@
 
 [在线体验](https://magnolooo.github.io/otterly-lucky-lite/) · [Capafy 完整版](https://capafy.ai/zh/agent/%E6%AF%8F%E6%97%A5%E8%BF%90%E5%8A%BF-otterly-lucky/2994429779/open) · [Threads @sunlitday5](https://www.threads.com/@sunlitday5)（每天挖一个有意思的开源 skill）
 
-<p align="center"><img src="docs/demo.gif" alt="Otterly Lucky 演示：小组件、今日分数、抽牌" width="300"></p>
+<p align="center"><img src="docs/screenshot-en.png" alt="Otterly Lucky in English: daily score, morning radio and today's reading" width="300"></p>
+
+演示页默认英文，顶部可切换中文 / English / 日本語 / 한국어，界面文案、描述与预览截图都会跟着语言一起换。四语截图：[English](docs/screenshot-en.png) · [中文](docs/screenshot-zh.png) · [日本語](docs/screenshot-ja.png) · [한국어](docs/screenshot-ko.png)
 
 **iPhone 小组件免费开放**：今日分数直接住在主屏幕上，点开就进页面。
 
@@ -17,12 +19,12 @@ Otterly Lucky 把三套传统体系放在一起看：**西方星座、八字、�
 都由真实的节气时刻和行星位置确定性算出，全部在你的浏览器里完成。
 出生资料不出你的设备，没有服务器，不上传任何东西。
 
-![Otterly Lucky Lite 今日页](docs/demo.png)
+![Otterly Lucky Lite today page in English](docs/screenshot-en.png)
 
 <p>
-  <img src="docs/deep.png" alt="深读模糊预览，完整版在 Capafy" width="240">
-  <img src="docs/draw.png" alt="雷诺曼抽牌与组合解读预览" width="240">
-  <img src="docs/records.png" alt="记录页：档案管理与免费 iPhone 小组件" width="240">
+  <img src="docs/screenshot-zh.png" alt="Otterly Lucky 中文界面" width="200">
+  <img src="docs/screenshot-ja.png" alt="Otterly Lucky 日本語画面" width="200">
+  <img src="docs/screenshot-ko.png" alt="Otterly Lucky 한국어 화면" width="200">
 </p>
 
 ## 每天早上你能看到什么
